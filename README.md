@@ -19,7 +19,7 @@ Sigue estos pasos para probar la aplicación en tu entorno local:
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/LeoChavarria/Asp_Net.git](https://github.com/LeoChavarria/Asp_Net.git)
+   git clone https://github.com/LeoCH25/Asp-Net.git
    
   2. Configurar la Base de Datos: El proyecto utiliza Entity Framework Core. Abre la consola en la carpeta del proyecto y ejecuta:
 
