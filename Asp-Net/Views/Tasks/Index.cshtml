@@ -1,0 +1,72 @@
+﻿@using Asp_Net.Models
+@model IEnumerable<TaskItem>
+
+@{
+    ViewData["Title"] = "Mis Tareas";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Mis Tareas</h1>
+        <a asp-action="Create" class="btn btn-success">+ Nueva Tarea</a>
+    </div>
+
+    <div class="card p-3 mb-3 bg-light">
+        <form asp-controller="Tasks" asp-action="Index" method="get" class="row g-3 align-items-center">
+            <div class="col-auto">
+                <label class="col-form-label fw-bold">Prioridad:</label>
+            </div>
+            <div class="col-auto">
+                <select name="priorityFilter" class="form-select">
+                    <option value="">Todas</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Media">Media</option>
+                    <option value="Baja">Baja</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Filtrar</button>
+            </div>
+        </form>
+    </div>
+
+    <table class="table table-hover table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Título</th>
+                <th>Prioridad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>
+                        @if (item.Priority == "Alta")
+                        {
+                            <span class="badge bg-danger">Alta</span>
+                        }
+                        else if (item.Priority == "Media")
+                        {
+
+                            <span class="badge bg-warning text-dark">Media</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-success">Baja</span>
+                        }
+                    </td>
+                    <td>@(item.IsCompleted ? "✅ Lista" : "⏳ Pendiente")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Borrar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

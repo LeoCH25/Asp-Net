@@ -1,0 +1,47 @@
+﻿@model Asp_Net.Models.TaskItem
+@{
+    ViewData["Title"] = "Crear Tarea";
+}
+
+<div class="container mt-4">
+    <h2>Crear Nueva Tarea</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Title" class="control-label">Título</label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Priority" class="control-label">Prioridad</label>
+                    <select asp-for="Priority" class="form-control">
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Description" class="control-label">Descripción</label>
+                    <textarea asp-for="Description" class="form-control"></textarea>
+                </div>
+
+                <div class="form-group form-check mb-3">
+                    <label class="form-check-label">
+                        <input class="form-check-input" asp-for="IsCompleted" /> ¿Ya está completada?
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Guardar Tarea" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
